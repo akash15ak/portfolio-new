@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Akash K — Portfolio</title>
+  <meta name="description" content="Akash K — Full Stack Web Developer. Portfolio / Resume." />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0a0a0a;
+      --card: #0f0f12;
+      --muted: #bdbdbd;
+      --text: #ffffff;
+      --accent: #00bcd4;
+      --glass: rgba(255,255,255,0.03);
+      --shadow: 0 8px 30px rgba(0,0,0,0.6);
+    }
+    :root.light{
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --text: #0b1220;
+      --accent: #0ea5a4;
+      --glass: rgba(10,10,10,0.03);
+      --shadow: 0 8px 30px rgba(15,23,42,0.06);
+    }
+
+    /* basic */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Poppins',system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    /* top navbar */
+    .nav{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      height:64px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      backdrop-filter: blur(6px);
+      z-index:120;
+      box-shadow: var(--shadow);
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo{
+      width:44px;height:44px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent), #0b8790);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#012;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+    .brand h1{font-size:16px;margin:0;font-weight:600}
+    .nav-links{
+      display:flex;gap:18px;align-items:center;
+    }
+    .nav-links a{
+      color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;padding:8px 10px;border-radius:8px;
+    }
+    .nav-links a:hover{color:var(--accent);background:var(--glass)}
+    .controls{display:flex;gap:10px;align-items:center}
+
+    /* mobile menu */
+    .burger{
+      display:none;
+      width:40px;height:40px;border-radius:8px;border:none;background:transparent;color:var(--muted);
+      cursor:pointer;font-size:20px;
+    }
+
+    /* main layout */
+    main{max-width:1100px;margin:0 auto;padding:90px 24px 80px;min-height:100vh}
+
+    /* hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 380px;
+      gap:36px;
+      align-items:center;
+      margin-bottom:48px;
+    }
+    .hero .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      border-radius:14px;padding:28px;
+      box-shadow: var(--shadow);
+    }
+    .intro h2{font-size:28px;margin:0 0 6px}
+    .intro h3{margin:0;font-weight:600;color:var(--accent)}
+    .intro p{color:var(--muted);margin-top:12px}
+    .hero-cta{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      appearance:none;border:0;padding:10px 16px;border-radius:10px;font-weight:600;cursor:pointer;
+      background:var(--accent);color:#012;box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+    .btn.ghost{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04)}
+
+    /* profile card */
+    .profile {
+      text-align:center;padding:18px;border-radius:12px;
+      display:flex;flex-direction:column;align-items:center;gap:12px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.02), transparent);
+    }
+    .avatar{
+      width:160px;height:160px;border-radius:50%;overflow:hidden;border:6px solid rgba(255,255,255,0.03);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45), 0 0 30px rgba(0,188,212,0.08) inset;
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .profile h4{margin:0;font-size:18px}
+    .profile small{color:var(--muted)}
+
+    /* sections */
+    section{margin:28px 0;padding:26px;border-radius:12px;background:var(--card);box-shadow:var(--shadow)}
+    section h2{margin:0 0 14px;color:var(--accent)}
+    .two-col{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .skills {display:flex;flex-direction:column;gap:12px}
+    .skill {display:flex;flex-direction:column;gap:6px}
+    .skill .meta{display:flex;justify-content:space-between;color:var(--muted);font-weight:600}
+    .meter{height:10px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden}
+    .meter > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent), #00e0d1);width:10%;border-radius:999px;transition:width 1s ease}
+
+    /* projects grid */
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .project{
+      padding:14px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      transition:transform .28s ease, box-shadow .28s ease;
+    }
+    .project:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(0,0,0,0.5)}
+    .project h3{margin:0 0 8px;color:var(--accent)}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+
+    /* contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 340px;gap:20px}
+    .contact-form input,.contact-form textarea{
+      width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text);
+    }
+    .contact-form label{display:block;margin:8px 0;color:var(--muted);font-weight:600}
+    .socials{display:flex;gap:12px;flex-wrap:wrap}
+    .socials a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:var(--glass);text-decoration:none;color:var(--muted);font-weight:600}
+
+    /* footer */
+    footer{padding:32px 0;text-align:center;color:var(--muted);font-size:14px}
+
+    /* responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr 320px}
+      .contact-grid{grid-template-columns:1fr}
+      .two-col{grid-template-columns:1fr}
+      .nav-links{display:none}
+      .burger{display:inline-flex}
+    }
+    @media (max-width:700px){
+      main{padding:90px 18px 60px}
+      .hero{grid-template-columns:1fr}
+      .profile{flex-direction:row;gap:14px;padding:14px}
+      .avatar{width:90px;height:90px;border-width:4px}
+      .brand h1{font-size:15px}
+    }
+
+    /* smaller niceties */
+    .muted{color:var(--muted)}
+    .small{font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" role="banner">
+    <div class="brand" aria-label="Akash brand">
+      <div class="logo" aria-hidden="true">AK</div>
+      <h1>Akash <span class="small muted">.K</span></h1>
+    </div>
+
+    <nav class="nav-links" role="navigation" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="controls">
+      <button id="themeToggle" class="burger" title="Toggle theme">🌓</button>
+      <button id="menuBtn" class="burger" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main id="top">
+
+    <!-- HERO / HOME -->
+    <section id="home" class="hero" aria-labelledby="homeTitle">
+      <div class="card intro">
+        <h3 id="homeTitle" class="small muted">Hello, I'm</h3>
+        <h2>Akash K</h2>
+        <h3>Full Stack Web Developer</h3>
+        <p class="small muted">Building smart digital solutions with creativity and code.</p>
+
+        <div class="hero-cta">
+          <a href="resume.png" class="btn" download>Download Resume</a>
+          <a href="#projects" class="btn ghost">View Projects</a>
+          <a href="#contact" class="btn ghost">Contact Me</a>
+        </div>
+
+        <div style="margin-top:18px" class="small muted">
+          
+        </div>
+      </div>
+
+      <aside class="profile card" aria-label="Profile card">
+        <div class="avatar" aria-hidden="true">
+          <!-- Put your profile image file as profile.jpg in same folder -->
+          <img src="akash.k (2).jpg" alt="Akash K — profile photo" onerror="this.style.display='none'">
+        </div>
+        <div>
+          <h4>Akash K</h4>
+          <small class="muted">Full Stack Web Developer</small>
+          <div style="margin-top:10px" class="small muted">
+            <div>📧 kannan1532005@gmail.com</div>
+            <div>📞 +91 7010980422</div>
+          </div>
+          <div style="margin-top:12px" class="socials">
+            <a href="#" title="GitHub">GH • github.com/akashk</a>
+            <a href="#" title="LinkedIn">LI • linkedin.com/in/akashk</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle">About</h2>
+      <p class="muted">
+        I'm a Full Stack Web Developer experienced in building modern web applications with a focus on clean UI and reliable backend systems.
+        I work with HTML, CSS, JavaScript, Python (Flask), and Firebase/MongoDB. I enjoy solving problems, learning new tech, and creating products that help users.
+      </p>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" aria-labelledby="skillsTitle">
+      <h2 id="skillsTitle">Skills</h2>
+
+      <div class="two-col">
+        <div>
+          <h3 class="small muted">Technical</h3>
+          <div class="skills">
+            <div class="skill">
+              <div class="meta"><span>HTML & CSS</span><span>95%</span></div>
+              <div class="meter" aria-hidden="true"><i style="width:95%"></i></div>
+            </div>
+            <div class="skill">
+              <div class="meta"><span>JavaScript</span><span>85%</span></div>
+              <div class="meter" aria-hidden="true"><i style="width:85%"></i></div>
+            </div>
+            <div class="skill">
+              <div class="meta"><span>Python & Flask</span><span>80%</span></div>
+              <div class="meter" aria-hidden="true"><i style="width:80%"></i></div>
+            </div>
+            <div class="skill">
+              <div class="meta"><span>Firebase / MongoDB</span><span>75%</span></div>
+              <div class="meter" aria-hidden="true"><i style="width:75%"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="small muted">Tools & Soft Skills</h3>
+          <div class="skills">
+            <div class="skill">
+              <div class="meta"><span>UI/UX Design</span><span>75%</span></div>
+              <div class="meter" aria-hidden="true"><i style="width:75%"></i></div>
+            </div>
+            <div class="skill">
+              <div class="meta"><span>Git & GitHub</span><span>80%</span></div>
+              <div class="meter" aria-hidden="true"><i style="width:80%"></i></div>
+            </div>
+            <div class="skill">
+              <div class="meta"><span>Communication</span><span>85%</span></div>
+              <div class="meter" aria-hidden="true"><i style="width:85%"></i></div>
+            </div>
+            <div class="skill">
+              <div class="meta"><span>Problem Solving</span><span>88%</span></div>
+              <div class="meter" aria-hidden="true"><i style="width:88%"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" aria-labelledby="projectsTitle">
+      <h2 id="projectsTitle">Projects</h2>
+      <div class="projects-grid">
+        <article class="project" aria-labelledby="p1">
+          <h3 id="p1">SmartLife AI</h3>
+          <p>All-in-one assistant solving many real-life problems: e-Gov services, health assistant, student tools — built with Flask and Firebase.</p>
+        </article>
+
+        <article class="project" aria-labelledby="p2">
+          <h3 id="p2">Health Chatbot</h3>
+          <p>AI-assisted health chatbot that suggests remedies and medicines; integrated with a Flask backend and MongoDB.</p>
+        </article>
+
+        <article class="project" aria-labelledby="p3">
+          <h3 id="p3">Passport Automation System</h3>
+          <p>Online passport processing portal with Razorpay-like flows, document upload, and admin panel (Flask + MongoDB).</p>
+        </article>
+
+        <article class="project" aria-labelledby="p4">
+          <h3 id="p4">Product Price Assistant</h3>
+          <p>Tool to fetch product details and pricing; integrates external APIs and displays comparison information.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contactTitle">
+      <h2 id="contactTitle">Contact</h2>
+
+      <div class="contact-grid">
+        <div>
+        
+
+          <div class="contact-form" style="margin-top:12px">
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your name" />
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com" />
+            <label for="message">Message</label>
+            <textarea id="message" rows="5" placeholder="Brief message"></textarea>
+            <div style="margin-top:12px">
+              <button class="btn">Send Message</button>
+            </div>
+          </div>
+        </div>
+
+        <aside style="padding:18px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)">
+          <h3 class="small muted">Get in touch</h3>
+          <div class="small muted" style="margin:10px 0">
+            📧 kannan1532005@gmail.com<br>
+            📞 +91 7010980422<br>
+            🌍 India
+          </div>
+
+          <div style="margin-top:10px">
+            <a class="socials" href="#"><span class="small">GitHub</span></a>
+            <a class="socials" href="#"><span class="small">LinkedIn</span></a>
+            <a class="socials" href="#"><span class="small">Twitter</span></a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> 
+    </footer>
+  </main>
+
+  <script>
+    // initialize year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // theme toggle & persistence
+    (function(){
+      const root = document.documentElement;
+      const stored = localStorage.getItem('site-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+      if(stored === 'light') root.classList.add('light');
+      else if(stored === 'dark') root.classList.remove('light');
+      else if(!stored && !prefersDark) root.classList.add('light'); // default to light if user prefers
+
+      const btn = document.getElementById('themeToggle');
+      btn.addEventListener('click', ()=>{
+        if(root.classList.contains('light')){
+          root.classList.remove('light');
+          localStorage.setItem('site-theme','dark');
+        } else {
+          root.classList.add('light');
+          localStorage.setItem('site-theme','light');
+        }
+        btn.blur();
+      });
+    })();
+
+    // mobile menu (simple)
+    (function(){
+      const btn = document.getElementById('menuBtn');
+      const nav = document.querySelector('.nav-links');
+      btn.addEventListener('click', ()=>{
+        if(nav.style.display === 'flex'){ nav.style.display = ''; }
+        else { nav.style.display = 'flex'; nav.style.flexDirection = 'column'; nav.style.position='absolute'; nav.style.right='16px'; nav.style.top='64px'; nav.style.background='var(--card)'; nav.style.padding='12px'; nav.style.borderRadius='10px'; }
+      });
+      // close on link click
+      document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click', ()=>{ if(window.innerWidth<1000) nav.style.display=''; }));
+    })();
+
+    // simple form click handler (non-functional placeholder)
+    document.querySelector('.contact-form .btn').addEventListener('click', function(e){
+      e.preventDefault();
+      alert('This is a demo form. Replace with your backend or an email link.');
+    });
+  </script>
+</body>
+</html>
+    
+
+
+
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.querySelector(".contact-form");
+  const btn = form.querySelector(".btn");
+
+  btn.addEventListener("click", async (e) => {
+    e.preventDefault(); // prevent default if button inside form
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !message) {
+      alert("Please fill all fields.");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+
+    try {
+      const res = await fetch("http://localhost:5000/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ name, email, message })
+      });
+
+      const json = await res.json();
+
+      if (res.ok && json.ok) {
+        alert("Message sent — thanks!");
+        form.reset();
+      } else {
+        alert("Failed: " + (json.error || "Server error"));
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Network error. Try again later.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Send Message";
+    }
+  });
+});
+
+
+</script>
